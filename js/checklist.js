@@ -81,7 +81,7 @@
         bouton.addEventListener('click', async () => {
             if (fenetre) { rapatrier(); return; }
             try {
-                fenetre = await window.documentPictureInPicture.requestWindow({ width: 400, height: 680 });
+                fenetre = await window.documentPictureInPicture.requestWindow({ width: 360, height: 560 });
             } catch (e) { fenetre = null; return; }
             const doc = fenetre.document;
             // Mêmes styles et même taille de texte que la page
@@ -91,7 +91,9 @@
                 lien.href = l.href;
                 doc.head.appendChild(lien);
             });
-            doc.documentElement.style.fontSize = document.documentElement.style.fontSize;
+            // Fenêtre détachée : texte un peu plus petit que la page pour gagner de la place
+            const base = parseFloat(document.documentElement.style.fontSize) || 100;
+            doc.documentElement.style.fontSize = (base * 0.85) + '%';
             doc.title = document.title;
             const conteneur = doc.createElement('main');
             conteneur.className = 'cl-main cl-pip';

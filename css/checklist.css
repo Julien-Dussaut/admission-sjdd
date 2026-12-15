@@ -230,3 +230,59 @@
 .cl-pip .cl-top {
     margin-bottom: 0.75rem;
 }
+
+/* Fenêtre détachée : version compacte, entête non fixe */
+.cl-pip {
+    padding: 0.5rem;
+}
+
+.cl-pip .cl-top {
+    position: static;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.625rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.cl-pip .cl-choice > span {
+    display: none;
+}
+
+.cl-pip .seg label {
+    padding: 0.3125rem 0.625rem;
+}
+
+.cl-pip .cl-reset,
+.cl-pip .cl-detach {
+    padding: 0.3125rem 0.625rem;
+    border-radius: 8px;
+}
+
+.cl-pip .cl-hint {
+    margin-bottom: 0.5rem;
+}
+
+.cl-pip .cl-group {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem 0.125rem;
+    border-radius: 10px;
+}
+
+.cl-pip .cl-group h2 {
+    margin-bottom: 0.25rem;
+}
+
+.cl-pip .cl-item {
+    gap: 0.5rem;
+    padding: 0.3125rem 0.125rem;
+}
+
+.cl-pip .cl-item input {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.cl-pip .cl-yn {
+    padding-left: 1.6rem;
+}

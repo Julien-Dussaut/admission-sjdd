@@ -33,13 +33,13 @@
         </div>
         <div class="cl-top">
             <div class="cl-choice"><span id="lbl-patient">Patient</span><div class="seg" role="radiogroup" aria-labelledby="lbl-patient"><label><input type="radio" name="patient" value="majeur">Majeur</label><label><input type="radio" name="patient" value="mineur">Mineur</label></div></div>
-            <div class="cl-choice"><span id="lbl-sejour">Séjour</span><div class="seg" role="radiogroup" aria-labelledby="lbl-sejour"><label><input type="radio" name="sejour" value="ambu">Ambulatoire</label><label><input type="radio" name="sejour" value="hospi">Hospitalisation</label></div></div>
+            <div class="cl-choice"><span id="lbl-sejour">Séjour</span><div class="seg" role="radiogroup" aria-labelledby="lbl-sejour"><label><input type="radio" name="sejour" value="ambu" checked>Ambulatoire</label><label><input type="radio" name="sejour" value="hospi">Hospitalisation</label></div></div>
             <span class="cl-spacer"></span>
             <span class="cl-progress" id="cl-progress" aria-live="polite">0 / 0</span>
             <button type="button" class="cl-reset" id="cl-reset">Nouveau dossier</button>
             <div class="cl-bar" id="cl-bar"><i></i></div>
         </div>
-        <p class="cl-hint">Choisir le type de patient et de séjour pour afficher toutes les lignes.</p>
+        <p class="cl-hint">Choisir le type de patient (majeur ou mineur) pour afficher toutes les lignes.</p>
         <section class="cl-group">
             <h2>Identité</h2>
             <label class="cl-item"><input type="checkbox"><span>Patient trouvé dans Expert (date de naissance et nom demandés)</span></label>

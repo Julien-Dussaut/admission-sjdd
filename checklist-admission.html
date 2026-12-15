@@ -32,18 +32,18 @@
             </div>
         </div>
         <div class="cl-top">
-            <div class="cl-choice"><span id="lbl-sejour">Séjour</span><div class="seg" role="radiogroup" aria-labelledby="lbl-sejour"><label><input type="radio" name="sejour" value="ambu">Ambulatoire</label><label><input type="radio" name="sejour" value="hospi">Hospitalisation</label></div></div>
+            <div class="cl-choice"><span id="lbl-sejour">Séjour</span><div class="seg" role="radiogroup" aria-labelledby="lbl-sejour"><label><input type="radio" name="sejour" value="ambu" checked>Ambulatoire</label><label><input type="radio" name="sejour" value="hospi">Hospitalisation</label></div></div>
             <span class="cl-spacer"></span>
             <span class="cl-progress" id="cl-progress" aria-live="polite">0 / 0</span>
             <button type="button" class="cl-reset" id="cl-reset">Nouveau dossier</button>
             <div class="cl-bar" id="cl-bar"><i></i></div>
         </div>
-        <p class="cl-hint">Choisir ambulatoire ou hospitalisation pour afficher les lignes de fin d'admission.</p>
         <section class="cl-group">
             <h2>Avant d'appeler le patient</h2>
-            <label class="cl-item"><input type="checkbox"><span>Dossier patient pris</span></label>
-            <label class="cl-item"><input type="checkbox"><span>Dossier ouvert dans Expert, pièce d'identité présente</span></label>
-            <label class="cl-item"><input type="checkbox"><span>Dossier ouvert dans HM, identité conforme à la pièce d'identité, pastille de l'identité en vert</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Dossier patient (papier) pris</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Dossier ouvert dans Expert et dans HM</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Pièce d'identité présente dans Expert</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Identité dans HM conforme à la pièce d'identité, pastille de l'identité en vert</span></label>
             <div class="cl-item cl-yn"><span>Documents signés présents dans Expert</span><div class="seg" role="radiogroup" aria-label="Documents signés présents dans Expert"><label><input type="radio" name="docs" value="oui">Oui</label><label><input type="radio" name="docs" value="non">Non</label></div></div>
         </section>
         <section class="cl-group">
@@ -53,13 +53,14 @@
             <label class="cl-item"><input type="checkbox"><span>Médecins demandés (chirurgien et anesthésiste)</span></label>
             <label class="cl-item"><input type="checkbox"><span>Adresse postale et téléphone demandés</span></label>
             <label class="cl-item"><input type="checkbox"><span>Personnes à prévenir demandées (nom, prénom, téléphone)</span></label>
-            <label class="cl-item"><input type="checkbox"><span>Devis de la clinique rempli</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Devis de la clinique rempli, si pas déjà fait</span></label>
+            <label class="cl-item" data-docs="non"><input type="checkbox"><span><b class="cl-tag">Documents</b>Documents manquants signés par le patient</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Documents remplis aujourd'hui (devis compris) scannés et rattachés dans Expert, si besoin</span></label>
         </section>
         <section class="cl-group">
             <h2>Fin d'admission</h2>
-            <label class="cl-item" data-docs="non"><input type="checkbox"><span><b class="cl-tag">Documents</b>Documents signés manquants dans Expert : les récupérer et les ajouter</span></label>
-            <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Encaissement fait (clinique, anesthésiste, chirurgien)</span></label>
-            <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Bulletin de situation et factures remis</span></label>
+            <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Encaissement fait (clinique, médecins)</span></label>
+            <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Factures et bulletin de situation remis</span></label>
             <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Patient transféré sur la borne (infirmière, ou fast track pour l'ophtalmologie)</span></label>
             <label class="cl-item" data-sejour="hospi"><input type="checkbox"><span><b class="cl-tag">Hospi</b>Ticket acquitté sur la borne</span></label>
         </section>

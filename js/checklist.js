@@ -39,7 +39,7 @@
         });
         const hint = document.querySelector('.cl-hint');
         const noms = [...new Set(choix.map(r => r.name))];
-        hint.hidden = noms.every(n => valeur(n));
+        if (hint) hint.hidden = noms.every(n => valeur(n));
         const fini = total > 0 && faits === total;
         compteur.textContent = fini ? 'Tout est fait ✓' : faits + ' / ' + total;
         compteur.classList.toggle('is-done', fini);
@@ -51,7 +51,7 @@
 
     document.getElementById('cl-reset').addEventListener('click', () => {
         items.forEach(item => { item.querySelectorAll('input').forEach(i => { i.checked = false; }); });
-        choix.forEach(r => { r.checked = false; });
+        choix.forEach(r => { r.checked = r.hasAttribute('checked'); });
         maj();
         window.scrollTo(0, 0);
     });

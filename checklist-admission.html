@@ -31,10 +31,12 @@
                 <p class="page-sub">Cocher chaque point au fur et à mesure. Rien n'est enregistré.</p>
             </div>
         </div>
+        <div id="cl-app">
         <div class="cl-top">
             <div class="cl-choice"><span id="lbl-sejour">Séjour</span><div class="seg" role="radiogroup" aria-labelledby="lbl-sejour"><label><input type="radio" name="sejour" value="ambu" checked>Ambulatoire</label><label><input type="radio" name="sejour" value="hospi">Hospitalisation</label></div></div>
             <span class="cl-spacer"></span>
             <span class="cl-progress" id="cl-progress" aria-live="polite">0 / 0</span>
+            <button type="button" class="cl-detach" id="cl-detach" hidden title="Ouvrir la checklist dans une petite fenêtre qui reste au premier plan">Détacher</button>
             <button type="button" class="cl-reset" id="cl-reset">Nouveau dossier</button>
             <div class="cl-bar" id="cl-bar"><i></i></div>
         </div>
@@ -65,6 +67,11 @@
             <label class="cl-item" data-sejour="hospi"><input type="checkbox"><span><b class="cl-tag">Hospi</b>Ticket acquitté sur la borne</span></label>
             <label class="cl-item"><input type="checkbox"><span>Vérification finale : tous les documents sont bien scannés dans Expert</span></label>
         </section>
+        </div>
+        <div class="cl-detached" id="cl-detached" hidden>
+            <p>La checklist est ouverte dans une fenêtre détachée.</p>
+            <button type="button" class="cl-reset" id="cl-attach">Rapatrier ici</button>
+        </div>
     </main>
     <script src="./js/checklist.js"></script>
 </body>

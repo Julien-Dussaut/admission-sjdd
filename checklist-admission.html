@@ -43,8 +43,8 @@
             <h2>Avant d'appeler le patient</h2>
             <label class="cl-item"><input type="checkbox"><span>Dossier patient pris</span></label>
             <label class="cl-item"><input type="checkbox"><span>Dossier ouvert dans Expert, pièce d'identité présente</span></label>
-            <label class="cl-item"><input type="checkbox"><span>Documents signés présents dans Expert</span></label>
             <label class="cl-item"><input type="checkbox"><span>Dossier ouvert dans HM, identité conforme à la pièce d'identité, pastille de l'identité en vert</span></label>
+            <div class="cl-item cl-yn"><span>Documents signés présents dans Expert</span><div class="seg" role="radiogroup" aria-label="Documents signés présents dans Expert"><label><input type="radio" name="docs" value="oui">Oui</label><label><input type="radio" name="docs" value="non">Non</label></div></div>
         </section>
         <section class="cl-group">
             <h2>Avec le patient</h2>
@@ -57,6 +57,7 @@
         </section>
         <section class="cl-group">
             <h2>Fin d'admission</h2>
+            <label class="cl-item" data-docs="non"><input type="checkbox"><span><b class="cl-tag">Documents</b>Documents signés manquants dans Expert : les récupérer et les ajouter</span></label>
             <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Encaissement fait (clinique, anesthésiste, chirurgien)</span></label>
             <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Bulletin de situation et factures remis</span></label>
             <label class="cl-item" data-sejour="ambu"><input type="checkbox"><span><b class="cl-tag">Ambu</b>Patient transféré sur la borne (infirmière, ou fast track pour l'ophtalmologie)</span></label>

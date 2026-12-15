@@ -7,10 +7,16 @@
     const jauge = barre.querySelector('i');
 
     // Valeur choisie pour un groupe de boutons (patient, sejour), ou '' si rien
-    const valeur = nom => (choix.find(r => r.name === nom && r.checked) || {}).value || '';
+    const radios = [...document.querySelectorAll('input[type="radio"]')];
+    const valeur = nom => (radios.find(r => r.name === nom && r.checked) || {}).value || '';
+
+    // Une ligne Oui/Non est faite dès qu'un choix est donné ; une case simple quand elle est cochée
+    const fait = item => item.classList.contains('cl-yn')
+        ? !!item.querySelector('input:checked')
+        : item.querySelector('input').checked;
 
     function visible(item) {
-        for (const nom of ['patient', 'sejour']) {
+        for (const nom of ['patient', 'sejour', 'docs']) {
             const requis = item.dataset[nom];
             if (requis && requis !== valeur(nom)) return false;
         }
@@ -25,7 +31,7 @@
             item.hidden = !ok;
             if (ok) {
                 total++;
-                if (item.querySelector('input').checked) faits++;
+                if (fait(item)) faits++;
             }
         });
         document.querySelectorAll('.cl-group').forEach(g => {
@@ -44,7 +50,7 @@
     document.addEventListener('change', maj);
 
     document.getElementById('cl-reset').addEventListener('click', () => {
-        items.forEach(item => { item.querySelector('input').checked = false; });
+        items.forEach(item => { item.querySelectorAll('input').forEach(i => { i.checked = false; }); });
         choix.forEach(r => { r.checked = false; });
         maj();
         window.scrollTo(0, 0);

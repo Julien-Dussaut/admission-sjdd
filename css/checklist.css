@@ -171,3 +171,24 @@
 .cl-item:has(input:checked) .cl-tag {
     opacity: 0.55;
 }
+
+/* Ligne à choix Oui / Non */
+.cl-yn {
+    align-items: center;
+    justify-content: space-between;
+    cursor: default;
+}
+
+.cl-yn .seg label {
+    padding: 0.3125rem 0.875rem;
+}
+
+.cl-yn,
+.cl-yn:has(input:checked) > span {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.cl-yn {
+    padding-left: 2.1rem;
+}

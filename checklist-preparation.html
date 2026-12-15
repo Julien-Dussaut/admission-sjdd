@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link href="./css/reset.css" rel="stylesheet" />
+    <link href="./css/main.css" rel="stylesheet" />
+    <link href="./css/forms.css" rel="stylesheet" />
+    <link href="./css/checklist.css" rel="stylesheet" />
+
+    <script>
+        // Taille du texte choisie sur ce poste
+        try {
+            const taille = Number(localStorage.getItem('taillePolice'));
+            if (taille >= 90 && taille <= 140) document.documentElement.style.fontSize = taille + '%';
+        } catch (e) { /* stockage indisponible */ }
+    </script>
+    <title>Checklist : préparation du dossier - SJDD</title>
+</head>
+
+<body>
+    <header class="cl-header">
+        <img src="./images/logo.svg" alt="Logo de la clinique Saint-Jean de Dieu">
+    </header>
+    <main class="cl-main">
+        <div class="page-head" style="margin-bottom: 1rem">
+            <div>
+                <h1>Checklist : préparation du dossier</h1>
+                <p class="page-sub">Cocher chaque point au fur et à mesure. Rien n'est enregistré.</p>
+            </div>
+        </div>
+        <div class="cl-top">
+            <div class="cl-choice"><span id="lbl-patient">Patient</span><div class="seg" role="radiogroup" aria-labelledby="lbl-patient"><label><input type="radio" name="patient" value="majeur">Majeur</label><label><input type="radio" name="patient" value="mineur">Mineur</label></div></div>
+            <div class="cl-choice"><span id="lbl-sejour">Séjour</span><div class="seg" role="radiogroup" aria-labelledby="lbl-sejour"><label><input type="radio" name="sejour" value="ambu">Ambulatoire</label><label><input type="radio" name="sejour" value="hospi">Hospitalisation</label></div></div>
+            <span class="cl-spacer"></span>
+            <span class="cl-progress" id="cl-progress" aria-live="polite">0 / 0</span>
+            <button type="button" class="cl-reset" id="cl-reset">Nouveau dossier</button>
+            <div class="cl-bar" id="cl-bar"><i></i></div>
+        </div>
+        <p class="cl-hint">Choisir le type de patient et de séjour pour afficher toutes les lignes.</p>
+        <section class="cl-group">
+            <h2>Identité</h2>
+            <label class="cl-item"><input type="checkbox"><span>Patient trouvé dans Expert (date de naissance et nom demandés)</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Pièce d'identité présente dans Expert, sinon scannée</span></label>
+            <label class="cl-item" data-patient="mineur"><input type="checkbox"><span><b class="cl-tag">Mineur</b>Pièces d'identité des deux parents et livret de famille ou acte de naissance scannés</span></label>
+            <label class="cl-item" data-patient="mineur"><input type="checkbox"><span><b class="cl-tag">Mineur</b>Cas particuliers vérifiés : perte d'autorité parentale (jugement), parent décédé (livret ou acte de décès)</span></label>
+        </section>
+        <section class="cl-group">
+            <h2>Documents</h2>
+            <label class="cl-item"><input type="checkbox"><span>Documents imprimés : consentements anesthésie et chirurgie, personne à prévenir, directives anticipées, forfait (ambulatoire ou hospitalisation, un seul), fiche de traitement des données</span></label>
+            <label class="cl-item" data-patient="mineur"><input type="checkbox"><span><b class="cl-tag">Mineur</b>Fiche d'admission mineur, consentement anesthésie et consentement chirurgie à signer par les deux parents</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Documents remplis par le patient</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Documents scannés dans Expert, fichier nommé avec la date de l'intervention</span></label>
+        </section>
+        <section class="cl-group">
+            <h2>HM</h2>
+            <label class="cl-item"><input type="checkbox"><span>Numéro de séjour saisi</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Appel INSI fait et retour contrôlé avec la pièce d'identité</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Personne à prévenir saisie (nom, prénom, téléphone)</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Anesthésiste responsable ajouté dans l'onglet Séjour</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Refus de traitement des données noté dans la zone libre, s'il y en a un</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Numéro de sécurité sociale avec la clé saisi</span></label>
+            <label class="cl-item" data-patient="mineur"><input type="checkbox"><span><b class="cl-tag">Mineur</b>Numéro de sécurité sociale du parent de rattachement utilisé pour l'appel</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Appel CDRI fait, pastille CDRI consultée (exonérations, CSS)</span></label>
+            <label class="cl-item" data-sejour="hospi"><input type="checkbox"><span><b class="cl-tag">Hospi</b>Demande de PEC faite</span></label>
+            <label class="cl-item"><input type="checkbox"><span>Petites étiquettes imprimées</span></label>
+        </section>
+        <section class="cl-group">
+            <h2>Dossier papier</h2>
+            <label class="cl-item"><input type="checkbox"><span>Une étiquette collée sur la fiche suiveuse, les autres dans le dossier avec les documents signés</span></label>
+        </section>
+    </main>
+    <script src="./js/checklist.js"></script>
+</body>
+
+</html>
